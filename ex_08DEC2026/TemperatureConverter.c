@@ -1,7 +1,7 @@
 #define _CRT_SECURE_NO_WARNINGS
 #include <stdio.h>
 
-// Write your convertTemperature function here
+//Define the convertTemperature function
 float convertTemperature(float celsius, char unit) {
     if (unit == 'F' || unit != 'f') {
         return (celsius * 9.0f / 5.0f) + 32.0f;
