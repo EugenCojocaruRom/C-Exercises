@@ -246,3 +246,52 @@ void statistici_tipuri() {
 	} while (optiune_statistici != 'X' && optiune_statistici != 'x');
 }
 
+//Functia principala a programului
+int main() {
+	//Afisare titlu program
+	printf("Program pentru gestionarea veniturilor si cheltuielilor lunare\n");
+	//Declaram variabila pentru optiunile de meniu
+	int optiune_meniu; //1 - citire, 2 - afisare, 3 - statistici, 0 - iesire
+	//Rulam meniul intr-o bucla do-while pentru a permite utilizatorului sa introduca mai multe optiuni pana cand alege sa paraseasca aplicatia
+	do {
+		//Afisare meniu
+		afisare_meniu();
+		//Introducere optiune de la tastatura
+		int ok = scanf("%d", &optiune_meniu); //variabila pentru a verifica daca valoarea introdusa este corecta
+		golire_buffer(); //Se goleste bufferul pentru a preveni bucla infinita
+		//Verificam daca valoarea introdusa este corecta
+		if (ok != 1) {
+			optiune_meniu = -1; //Setam optiunea la o valoare invalida pentru a forta afisarea mesajului de eroare
+		}
+		//Utilizam instructiunea switch pentru a permite utilizatorului sa introduca optiunea corecta
+		switch (optiune_meniu) {
+			//Optiunea 1: Citire date financiare
+		case 1:
+			citire_date();
+			break;
+			//Optiunea 2: Calculare si afisare venitului total, cheltuialii totale si soldului final
+		case 2: {
+			calcul_total();
+			break;
+		}
+			  //Optiunea 3: Calculare si afisare statistici per tip de cheltuiala
+		case 3: {
+			statistici_tipuri();
+			break;
+		}
+			  //Optiunea 0: Iesire din aplicatie
+		case 0:
+			//Afisare mesaj de iesire din aplicatie
+			printf("\nIesire din aplicatie. La revedere!\n");
+			break;
+			//Optiunea default: Afisare mesaj cu indicarea optiunilor valide
+		default:
+			//Afisare mesaj pentru optiune invalida
+			printf("Alege o optiune valida (0-3).\n");
+			break;
+
+		}
+	} while (optiune_meniu != 0); //Se repeta afisarea meniului pana cand utilizatorul alege optiunea de iesire (0)
+
+	return 0;
+}
